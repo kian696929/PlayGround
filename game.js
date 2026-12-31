@@ -7,6 +7,7 @@ const crystals=[{x:720,y:550,t:true},{x:960,y:430,t:true},{x:1120,y:760,t:true},
 const trees=[];for(let y=60;y<world.h;y+=72)for(let x=60;x<world.w;x+=74){if(Math.random()<.72)trees.push({x:x+(Math.random()*20-10),y:y+(Math.random()*20-10),s:.8+Math.random*.25})}
 const flowers=[...Array(55)].map(()=>({x:180+Math.random()*1850,y:180+Math.random()*1160,c:['#b9c36a','#e2aa62','#8bc4a7'][Math.floor(Math.random()*3)]}));
 const enemies=[{x:890,y:720,hp:2},{x:1280,y:590,hp:2},{x:1580,y:960,hp:2},{x:650,y:1120,hp:2}];
+const villagers=[{x:625,y:590,c:'#c58b6b',shirt:'#6e86a0',name:'Elder'},{x:815,y:720,c:'#b77b60',shirt:'#bd7a65',name:'Mira'}];
 let cam={x:0,y:0},toastTimer;
 function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
 addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventEvent?.();if(e.key===' '||e.key==='x'||e.key==='X')action()});addEventListener('keyup',e=>keys[e.key]=false);
@@ -17,6 +18,26 @@ function toast(t){const el=document.getElementById('toast');el.textContent=t;el.
 function action(){player.slash=12;let hit=false;for(const e of enemies){if(Math.hypot(e.x-player.x,e.y-player.y)<70){e.hp--;hit=true;if(e.hp<=0){e.dead=true;toast('Wisp defeated!')}}}if(hit)toast('Whack!')}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function drawGround(){ctx.fillStyle='#77a05e';ctx.fillRect(0,0,world.w,world.h);for(let y=0;y<world.h;y+=32)for(let x=0;x<world.w;x+=32){const n=(x*13+y*7)%5;if(n===0)rect(x,y,32,32,'#82aa65');else if(n===1)rect(x+8,y+10,3,3,'#648e52');else if(n===2)rect(x+20,y+18,3,3,'#92b568')}
+ // starter village
+ rect(330,430,650,360,'#86a86a');
+ rect(350,450,610,320,'#8fb06f');
+ // village roads
+ ctx.fillStyle='#c7b978';ctx.fillRect(520,450,70,320);ctx.fillRect(350,590,610,62);
+ ctx.fillStyle='#b9ac70';ctx.fillRect(535,450,40,320);ctx.fillRect(350,608,610,26);
+
+ function house(x,y,color,roof){
+   rect(x+5,y+84,120,78,'#b79561');rect(x,y+78,130,16,'#7d6948');
+   ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-12,y+82);ctx.lineTo(x+65,y+24);ctx.lineTo(x+142,y+82);ctx.closePath();ctx.fill();
+   rect(x+16,y+95,24,28,'#5f7d76');rect(x+88,y+95,24,28,'#5f7d76');rect(x+53,y+112,24,50,color);rect(x+57,y+118,16,44,'#6e4c32');rect(x+61,y+137,5,5,'#ddc86c');
+   rect(x+18,y+68,16,10,'#b68a58');
+ }
+ house(390,500,'#cbd09a','#6b4b3a');house(730,500,'#d4c990','#7c5a43');house(580,690,'#c9d09b','#5d6c58');
+ // market awning
+ rect(790,680,115,54,'#8b6645');rect(800,670,95,18,'#d4c273');ctx.fillStyle='#b85d48';for(let x=800;x<895;x+=19){ctx.beginPath();ctx.moveTo(x,688);ctx.lineTo(x+19,688);ctx.lineTo(x+14,704);ctx.lineTo(x+5,704);ctx.closePath();ctx.fill()}rect(805,704,30,38,'#d09a55');rect(850,704,30,38,'#7ea66a');
+ // well and sign
+ ctx.fillStyle='#7d7762';ctx.beginPath();ctx.ellipse(555,620,38,20,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b7b18d';ctx.beginPath();ctx.ellipse(555,612,29,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#304f50';ctx.beginPath();ctx.ellipse(555,612,20,9,0,0,Math.PI*2);ctx.fill();rect(519,598,6,34,'#6b5038');rect(585,598,6,34,'#6b5038');rect(515,592,80,8,'#9d7a50');
+ rect(900,555,9,38,'#7b5738');rect(872,548,66,21,'#b49a64');ctx.fillStyle='#f2df9c';ctx.font='7px monospace';ctx.fillText('WEST',892,563);
+
  // pond
  ctx.fillStyle='#2d6c65';ctx.beginPath();ctx.ellipse(1830,470,190,125,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#a9bda0';ctx.lineWidth=18;ctx.stroke();ctx.fillStyle='#77aaa0';ctx.fillRect(1725,448,110,8);ctx.fillRect(1790,490,140,6)
  // ruins
@@ -28,9 +49,10 @@ function drawFlower(f){rect(f.x,f.y,3,8,'#4f7844');rect(f.x-3,f.y-2,9,7,f.c);rec
 function drawTree(t){const x=t.x,y=t.y,s=t.s;rect(x-4*s,y+12*s,8*s,28*s,'#6b4d32');ctx.fillStyle='#315b3b';ctx.fillRect(x-20*s,y-12*s,40*s,28*s);ctx.fillStyle='#4d7a48';ctx.fillRect(x-26*s,y-22*s,52*s,30*s);ctx.fillStyle='#70964f';ctx.fillRect(x-18*s,y-32*s,36*s,20*s);ctx.fillStyle='#86ac60';ctx.fillRect(x-8*s,y-38*s,16*s,12*s)}
 function drawCrystal(c){if(!c.t)return;rect(c.x-3,c.y-10,6,20,'#73a69c');ctx.fillStyle='#b2e0ca';ctx.beginPath();ctx.moveTo(c.x,c.y-18);ctx.lineTo(c.x+9,c.y-5);ctx.lineTo(c.x+4,c.y+12);ctx.lineTo(c.x-5,c.y+4);ctx.closePath();ctx.fill();rect(c.x-2,c.y-12,3,7,'#eff6ca')}
 function drawEnemy(e){if(e.dead)return;ctx.fillStyle='rgba(30,38,40,.25)';ctx.beginPath();ctx.ellipse(e.x,e.y+11,14,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#465e55';ctx.fillRect(e.x-12,e.y-12,24,23);ctx.fillStyle='#82c68d';ctx.fillRect(e.x-9,e.y-17,18,12);ctx.fillStyle='#eddd92';ctx.fillRect(e.x-7,e.y-7,4,4);ctx.fillRect(e.x+3,e.y-7,4,4)}
+function drawVillager(v){rect(v.x-8,v.y+6,16,18,v.shirt);rect(v.x-9,v.y+22,7,8,'#4a3d32');rect(v.x+2,v.y+22,7,8,'#4a3d32');rect(v.x-7,v.y-10,14,18,v.c);rect(v.x-8,v.y-14,16,7,'#704d37');ctx.fillStyle='#f1e6ba';ctx.font='7px monospace';ctx.fillText(v.name,v.x-12,v.y-22)}
 function drawPlayer(){const x=player.x,y=player.y;ctx.fillStyle='rgba(24,48,36,.25)';ctx.beginPath();ctx.ellipse(x,y+17,13,5,0,0,Math.PI*2);ctx.fill();rect(x-9,y+5,18,16,'#5a7a55');rect(x-11,y+19,8,8,'#3c3d32');rect(x+3,y+19,8,8,'#3c3d32');rect(x-8,y-15,16,22,'#d9c56f');rect(x-7,y-20,14,8,'#ddb08a');rect(x-5,y-23,10,5,'#654936');rect(x-7,y-13,5,5,'#26372f');rect(x+2,y-13,5,5,'#26372f');if(player.slash>0){ctx.fillStyle='#eadf9c';ctx.beginPath();ctx.moveTo(x+(player.dir==='left'?-12:12),y);ctx.lineTo(x+(player.dir==='left'?-32:32),y-18);ctx.lineTo(x+(player.dir==='left'?-34:34),y+10);ctx.fill()}}
 function update(){let dx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),dy=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;if(dx>0)player.dir='right';if(dx<0)player.dir='left';if(dy>0)player.dir='down';if(dy<0)player.dir='up';player.x=Math.max(30,Math.min(world.w-30,player.x+dx*3));player.y=Math.max(30,Math.min(world.h-30,player.y+dy*3))}
 for(const c of crystals)if(c.t&&Math.hypot(c.x-player.x,c.y-player.y)<28){c.t=false;player.crystals++;document.getElementById('questCount').textContent=Math.min(player.crystals,5)+'/5';document.querySelectorAll('.quest-dots i').forEach((d,i)=>d.classList.toggle('on',i<Math.min(player.crystals,5)));if(player.crystals>=5)toast('Quest complete! The grove awaits.');else toast('Crystal collected')}for(const e of enemies){if(!e.dead&&Math.hypot(e.x-player.x,e.y-player.y)<25&&Math.random()<.018){player.health=Math.max(0,player.health-4);document.getElementById('healthFill').style.width=player.health+'%';document.getElementById('healthText').textContent=player.health;if(player.health===0){player.health=100;player.x=520;player.y=620;toast('You awaken near camp')}}}if(player.slash>0)player.slash--;
 cam.x+=(player.x-innerWidth/2-cam.x)*.08;cam.y+=(player.y-innerHeight/2-cam.y)*.08;cam.x=Math.max(0,Math.min(world.w-innerWidth,cam.x));cam.y=Math.max(0,Math.min(world.h-innerHeight,cam.y));document.getElementById('coords').textContent=`X ${String(Math.floor(player.x/20)).padStart(3,'0')} · Y ${String(Math.floor(player.y/20)).padStart(3,'0')}`;const mp=document.getElementById('mapPlayer');mp.style.left=(player.x/world.w*100)+'%';mp.style.top=(player.y/world.w*100)+'%' }
-function draw(){update();ctx.save();ctx.translate(-cam.x,-cam.y);drawGround();flowers.forEach(drawFlower);crystals.forEach(drawCrystal);trees.forEach(drawTree);enemies.forEach(drawEnemy);drawPlayer();ctx.restore();requestAnimationFrame(draw)}
+function draw(){update();ctx.save();ctx.translate(-cam.x,-cam.y);drawGround();flowers.forEach(drawFlower);crystals.forEach(drawCrystal);trees.forEach(drawTree);villagers.forEach(drawVillager);enemies.forEach(drawEnemy);drawPlayer();ctx.restore();requestAnimationFrame(draw)}
 const dots=document.getElementById('questDots');for(let i=0;i<5;i++)dots.appendChild(document.createElement('i'));draw();
