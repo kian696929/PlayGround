@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Pixelwild</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="Pixel adventure game"></canvas>
+
+    <header class="topbar">
+      <div class="brand"><span class="leaf">◆</span><span>PIXELWILD</span></div>
+      <div class="region"><b id="regionName">WHISPERING WOODS</b><span id="coords">X 032 · Y 018</span></div>
+      <button id="mapBtn" class="icon-btn" aria-label="Open map"><span>▦</span><small>MAP</small></button>
+    </header>
+
+    <aside class="hud">
+      <div class="health-row"><span class="heart">♥</span><div class="health"><i id="healthFill"></i></div><b id="healthText">100</b></div>
+      <div class="inventory">
+        <div class="slot active"><span>⚔</span><small>1</small></div>
+        <div class="slot"><span>✦</span><small>2</small></div>
+        <div class="slot"><span>◉</span><small>3</small></div>
+      </div>
+    </aside>
+
+    <aside class="quest">
+      <div class="quest-title"><span>QUEST</span><b id="questCount">0/5</b></div>
+      <p id="questText">Gather 5 crystals</p>
+      <div class="quest-dots" id="questDots"></div>
+    </aside>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="mapPanel" class="map-panel" aria-hidden="true">
+      <div class="map-card">
+        <div class="map-head"><b>WORLD MAP</b><button id="closeMap">×</button></div>
+        <div class="map-grid">
+          <div class="map-land woods"><span>WHISPERING<br>WOODS</span></div>
+          <div class="map-land lake"><span>STARLIT<br>LAKE</span></div>
+          <div class="map-land ruins"><span>OLD<br>RUINS</span></div>
+          <div class="map-land meadow"><span>MOSS<br>MEADOW</span></div>
+          <div class="map-player" id="mapPlayer"></div>
+        </div>
+        <div class="legend"><span><i class="you"></i>You</span><span><i class="discovered"></i>Discovered</span></div>
+      </div>
+    </div>
+
+    <div class="touch-controls" id="touchControls">
+      <div class="dpad">
+        <button data-key="ArrowUp" class="up">▲</button>
+        <button data-key="ArrowLeft" class="left">◀</button>
+        <button data-key="ArrowDown" class="down">▼</button>
+        <button data-key="ArrowRight" class="right">▶</button>
+      </div>
+      <button id="actionBtn" class="action"><span>◆</span><small>ACTION</small></button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
