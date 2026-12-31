@@ -32,6 +32,7 @@
       <div class="quest-dots" id="questDots"></div>
     </aside>
 
+    <div class="exploration-status" id="explorationStatus">DAY 06:00 · CLEAR</div>
     <div id="toast" class="toast"></div>
 
     <div id="mapPanel" class="map-panel" aria-hidden="true">
@@ -44,6 +45,7 @@
           <div class="map-land meadow"><span>MOSS<br>MEADOW</span></div>
           <div class="map-player" id="mapPlayer"></div>
         </div>
+        <p class="map-discoveries" id="mapDiscoveries">Discovered: Whispering Woods</p>
         <div class="legend"><span><i class="you"></i>You</span><span><i class="discovered"></i>Discovered</span></div>
       </div>
     </div>
@@ -56,6 +58,7 @@
         <button data-key="ArrowRight" class="right">▶</button>
       </div>
       <button id="actionBtn" class="action"><span>◆</span><small>ACTION</small></button>
+      <div class="mobile-actions"><button id="interactBtn">E · REST</button><button id="travelBtn">F · TRAVEL</button></div>
     </div>
   </main>
   <script src="game.js"></script>
